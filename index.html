@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Texture Studio</title>
+<meta name="color-scheme" content="dark">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="app">
+<header><h1>Texture <i>Studio</i></h1>
+<button id="bUn">Undo</button><button id="bRe">Redo</button><button id="bOpen">Import image</button><button id="bYdd">Open YDD / OBJ</button><button id="bYdr">Open YDR</button><button id="bClr">New</button>
+<span class="sp"></span><span style="color:var(--mu)">Canvas 1024 × 1024</span><button class="p" id="bExp">Export PNG</button></header>
+<main>
+<div id="tools"></div>
+<div id="ctr"><div id="opt">
+<label>Brush <input type="range" id="bs" min="1" max="150" value="24"><span id="bsv">24</span></label>
+<label><input type="checkbox" id="auto" checked> Auto-select</label>
+<label><input type="checkbox" id="keep" checked> Keep ratio</label>
+<label><input type="checkbox" id="grid"> Grid</label>
+<label><input type="checkbox" id="snap"> Snap to guides</label><label>Zoom <input type="range" id="zm" min=".5" max="3" step=".1" value="1"></label><label>Fill tolerance <input type="range" id="tol" min="0" max="120" value="32"></label><label>Hardness <input type="range" id="hd" min="0" max="1" step=".05" value=".8"></label><label>Flow <input type="range" id="fl" min=".05" max="1" step=".05" value="1"></label><span><button id="sD">Deselect</button> <button id="sI">Invert</button> <button id="sF">Fill selection</button> <button id="sC">Clear selection</button></span></div>
+<div id="stage"><div id="wrap"><canvas id="c" width="1024" height="1024"></canvas><canvas id="o" width="1024" height="1024"></canvas></div></div></div>
+<aside>
+<div class="box"><h3>3D preview <select id="mdl" style="width:auto;margin-left:auto"><option>Cap</option><option>Torso</option><option>Cube</option><option>Sphere</option><option>Plane</option><option>Loaded</option></select></h3>
+<canvas id="v3"></canvas><p class="hint">Drag to orbit · scroll to zoom. Updates live as you edit.</p></div>
+<div class="box"><h3>UV layout</h3><p class="hint" id="uvi">No model yet. Open a .ydd (or .obj) to show its UV wireframe over your texture.</p><div id="uvc" hidden><label>Drawable <select id="uvd"></select></label><label>UV set <select id="uvs"><option value="0">UV 0 (diffuse)</option><option value="1">UV 1</option></select></label><label><input type="checkbox" id="uvw" checked> Show wireframe</label><label>Wire opacity <input type="range" id="uvo" min=".1" max="1" step=".05" value=".7"></label><label>Wire colour <input type="color" id="uvk" value="#7ad7ff"></label><label><input type="checkbox" id="uvp"> Pick UV islands (click canvas with Move tool)</label><div class="g2"><button id="uvf">Fill island</button><button id="uvx">Clear pick</button><button id="uvq1">Island → selection</button><button id="uvq2">All UV → selection</button></div><p><button id="uva" style="width:100%">Auto-generate UVs</button></p><p><button id="uvm" style="width:100%">Export UV map PNG</button></p></div></div>
+<div class="box"><h3>Properties</h3><div id="props"></div></div>
+<div class="box"><h3>Layers <button id="bImp2" style="margin-left:auto">Import image</button></h3><div id="ll"></div></div>
+<div class="box"><h3>Photoshop link</h3><p class="hint">In Photoshop turn on File › Generate › Image Assets, name a layer or group "texture.png", then link the exported file here. Each change you make in Photoshop reloads here and in the 3D view.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button id="psB">Link file…</button><button id="psU">Unlink</button></div><p class="hint" id="psS">Not linked.</p></div>
+</aside></main></div>
+<input type="file" id="fi" accept="image/*" multiple hidden><input type="file" id="fm" accept=".ydd,.ydr,.obj" hidden>
+<div id="modal"><div><p>Press and hold or right-click the image, then choose Save image.</p><img id="ex" alt="Exported texture"><p><button id="mc">Close</button></p></div></div>
+<div id="toast"></div>
+<script src="app.js"></script></body></html>
